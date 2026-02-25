@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            width: 90%;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Age Calculator</h2>
+
+    <label>Select Your Date of Birth:</label><br>
+    <input type="date" id="dob"><br>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateAge() {
+        var dob = document.getElementById("dob").value;
+
+        if (dob == "") {
+            document.getElementById("result").innerHTML = "Please select your date of birth!";
+            return;
+        }
+
+        var birthDate = new Date(dob);
+        var today = new Date();
+
+        var age = today.getFullYear() - birthDate.getFullYear();
+
+        var monthDifference = today.getMonth() - birthDate.getMonth();
+
+        // Adjust age if birthday not yet occurred this year
+        if (monthDifference < 0 || 
+           (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        document.getElementById("result").innerHTML = 
+            "Your Age is: " + age + " years";
+    }
+</script>
+
+</body>
+</html>

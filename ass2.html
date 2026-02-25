@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logical Operators</title>
+</head>
+<body>
+
+<h2>Logical Operators using Switch Case</h2>
+
+<!-- Boolean Inputs -->
+<label>Value A (true/false): </label>
+<input type="text" id="val1"><br><br>
+
+<label>Value B (true/false): </label>
+<input type="text" id="val2"><br><br>
+
+<label>Choice (1-AND, 2-OR, 3-NOT): </label>
+<input type="number" id="choice"><br><br>
+
+<button onclick="calculate()">Submit</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function calculate() {
+
+    // Get values from HTML
+    let a = document.getElementById("val1").value === "true";
+    let b = document.getElementById("val2").value === "true";
+    let choice = parseInt(document.getElementById("choice").value);
+
+    let output;
+
+    switch(choice) {
+
+        case 1:
+            output = "Logical AND (a && b): " + (a && b);
+            break;
+
+        case 2:
+            output = "Logical OR (a || b): " + (a || b);
+            break;
+
+        case 3:
+            output = "Logical NOT (!a): " + (!a);
+            break;
+
+        default:
+            output = "Invalid Choice";
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>
